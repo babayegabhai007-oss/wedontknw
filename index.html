@@ -27,18 +27,12 @@
     }
     .gov-header {
       background: #ffffff;
-      padding: 12px 16px 10px;
-      border-bottom: 3px solid #15803d;
+      padding: 12px 16px 12px;
       position: relative;
-    }
-    .gov-header::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -3px;
-      width: 65%;
-      height: 3px;
-      background: #1d4ed8;
+      border-bottom: 4px solid transparent;
+      background-image: linear-gradient(#ffffff, #ffffff), linear-gradient(90deg, #ff9933 0%, #ff9933 33.3%, #ffffff 33.3%, #ffffff 66.6%, #138808 66.6%, #138808 100%);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
     }
     .ministry-row {
       display: flex;
@@ -58,6 +52,8 @@
     }
     .logos-row img { height: 28px; width: auto; }
     .logos-divider { width: 1px; height: 26px; background: #cbd5e1; }
+
+    /* OVERVIEW VIEW */
     .hero {
       background: linear-gradient(180deg, #0b4a91 0%, #083b75 100%);
       color: #ffffff;
@@ -75,24 +71,9 @@
       border-radius: 6px;
       margin-bottom: 14px;
     }
-    .hero h1 {
-      font-size: 28px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      letter-spacing: -0.3px;
-    }
-    .hero p {
-      font-size: 15px;
-      color: #dbeafe;
-      margin-bottom: 18px;
-      line-height: 1.55;
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
+    .hero h1 { font-size: 28px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.3px; }
+    .hero p { font-size: 15px; color: #dbeafe; margin-bottom: 18px; line-height: 1.55; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .tag {
       background: rgba(255,255,255,0.12);
       border: 1px solid rgba(255,255,255,0.22);
@@ -101,41 +82,34 @@
       padding: 5px 10px;
       border-radius: 6px;
     }
-    .dl-btn {
+    .dl-btn-white {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       width: 100%;
       background: #ffffff;
-      color: #0f172a;
-      text-decoration: none;
+      color: #0b4a91;
+      border: none;
+      cursor: pointer;
       font-size: 16px;
       font-weight: 700;
       padding: 14px 20px;
       border-radius: 8px;
       box-shadow: 0 4px 14px rgba(0,0,0,0.18);
-      transition: transform 0.15s ease;
     }
-    .dl-btn:active { transform: scale(0.98); }
-    .dl-btn svg { width: 20px; height: 20px; }
-    .section {
-      max-width: 720px;
-      margin: 18px auto 28px;
-      padding: 0 14px;
-    }
+    .dl-btn-white:active { transform: scale(0.98); }
+    .dl-btn-white svg { width: 20px; height: 20px; }
+
+    .section { max-width: 720px; margin: 18px auto 18px; padding: 0 14px; }
     .overview-box {
       background: #ffffff;
       border-radius: 10px;
       padding: 20px 16px;
       box-shadow: 0 2px 10px rgba(15,23,42,0.06);
-    }
-    .overview-box h2 {
-      font-size: 19px;
-      font-weight: 700;
-      color: #0f172a;
       margin-bottom: 16px;
     }
+    .overview-box h2 { font-size: 19px; font-weight: 700; color: #0b3b75; margin-bottom: 16px; }
     .card {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -145,23 +119,132 @@
       margin-bottom: 12px;
     }
     .card:last-child { margin-bottom: 0; }
-    .card h3 {
+    .card h3 { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+    .card p { font-size: 13.5px; color: #475569; line-height: 1.5; }
+
+    .bottom-cta {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #0b4a91;
+      border-radius: 10px;
+      padding: 18px 16px;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.06);
+    }
+    .bottom-cta h3 { font-size: 17px; font-weight: 700; color: #0b3b75; margin-bottom: 4px; }
+    .bottom-cta p { font-size: 13.5px; color: #475569; margin-bottom: 14px; }
+    .dl-btn-blue {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: #0b4a91;
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 13px 20px;
+      border-radius: 8px;
+    }
+    .dl-btn-blue:active { transform: scale(0.98); }
+    .dl-btn-blue svg { width: 20px; height: 20px; }
+
+    /* DOWNLOAD PORTAL VIEW (IMG 4 & 5) */
+    #download-view { display: none; padding: 18px 14px 32px; max-width: 720px; margin: 0 auto; }
+    .portal-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #0b4a91;
+      border-radius: 10px;
+      padding: 22px 18px;
+      box-shadow: 0 4px 16px rgba(15,23,42,0.08);
+    }
+    .portal-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: #0b4a91;
+      border: 1px solid #bfdbfe;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+    .portal-card h1 { font-size: 22px; font-weight: 700; color: #0b3b75; margin-bottom: 8px; }
+    .portal-sub { font-size: 14px; color: #475569; margin-bottom: 18px; }
+    .status-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #0b4a91;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .status-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-size: 15px;
       font-weight: 700;
       color: #0f172a;
       margin-bottom: 6px;
     }
-    .card p {
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid #cbd5e1;
+      border-top-color: #0b4a91;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .green-dot {
+      width: 16px;
+      height: 16px;
+      background: #16a34a;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .status-desc { font-size: 13.5px; color: #475569; line-height: 1.45; }
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
       font-size: 13.5px;
-      color: #475569;
-      line-height: 1.5;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
     }
-    footer {
+    .info-table tr { border-bottom: 1px solid #e2e8f0; }
+    .info-table tr:last-child { border-bottom: none; }
+    .info-table th {
+      text-align: left;
+      padding: 11px 12px;
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 600;
+      width: 38%;
+      border-right: 1px solid #e2e8f0;
+    }
+    .info-table td {
+      padding: 11px 12px;
+      color: #0f172a;
+      word-break: break-word;
+    }
+    .back-link {
+      display: block;
       text-align: center;
-      font-size: 12px;
-      color: #64748b;
-      padding: 16px;
+      margin-top: 16px;
+      color: #0b4a91;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
     }
+    footer { text-align: center; font-size: 12px; color: #64748b; padding: 16px; }
   </style>
 </head>
 <body>
@@ -185,50 +268,138 @@
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="badge">Citizen Mobile Service</div>
-      <h1>mParivahan App</h1>
-      <p>Access the mParivahan mobile application to digitally verify photographic challans, view vehicle registration details, and use driving licence and transport services.</p>
-      <div class="tags">
-        <span class="tag">RC &amp; DL Virtual Docs</span>
-        <span class="tag">e-Challan Verification</span>
-        <span class="tag">Android Package</span>
+  <!-- VIEW 1: OVERVIEW -->
+  <div id="overview-view">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="badge">Citizen Mobile Service</div>
+        <h1>mParivahan App</h1>
+        <p>Access the mParivahan mobile application to digitally verify photographic challans, view vehicle registration details, and use driving licence and transport services.</p>
+        <div class="tags">
+          <span class="tag">RC &amp; DL Virtual Docs</span>
+          <span class="tag">e-Challan Verification</span>
+          <span class="tag">Android Package</span>
+        </div>
+        <button class="dl-btn-white" onclick="openDownloadPortal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download App
+        </button>
       </div>
-      <a href="https://raw.githubusercontent.com/babayegabhai007-oss/wedontknw/main/Nextgen_mParivahan.apk" class="dl-btn" download="Nextgen_mParivahan.apk">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/>
-          <line x1="12" y1="15" x2="12" y2="3"/>
-        </svg>
-        Download App
-      </a>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="overview-box">
-      <h2>mParivahan Services Overview</h2>
-      <div class="card">
-        <h3>Traffic Violation &amp; Challan Records</h3>
-        <p>Track traffic violations with photographic evidence, review pending or past challans, confirm payments, and download receipts.</p>
+    <section class="section">
+      <div class="overview-box">
+        <h2>mParivahan Services Overview</h2>
+        <div class="card">
+          <h3>Traffic Violation &amp; Challan Records</h3>
+          <p>Track traffic violations with photographic evidence, review pending or past challans, confirm payments, and download receipts.</p>
+        </div>
+        <div class="card">
+          <h3>Dispute Incorrect Traffic Violations</h3>
+          <p>Submit a grievance or appeal against incorrect traffic challans directly through the mParivahan mobile app.</p>
+        </div>
+        <div class="card">
+          <h3>Learner / Driving Licence Services</h3>
+          <p>Apply for learner and driving licences and check application status digitally from your mobile device.</p>
+        </div>
+        <div class="card">
+          <h3>Digital Documents via DigiLocker</h3>
+          <p>Carry and verify virtual Registration Certificate (RC) and Driving Licence (DL) records securely.</p>
+        </div>
       </div>
-      <div class="card">
-        <h3>Dispute Incorrect Traffic Violations</h3>
-        <p>Submit a grievance or appeal against incorrect traffic challans directly through the mParivahan mobile app.</p>
+
+      <div class="bottom-cta">
+        <h3>Get the mParivahan App</h3>
+        <p>Proceed to download page &bull; Vehicle, DL &amp; Challan services</p>
+        <button class="dl-btn-blue" onclick="openDownloadPortal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download App
+        </button>
       </div>
-      <div class="card">
-        <h3>Virtual RC &amp; Driving Licence</h3>
-        <p>Carry legally valid digital copies of your Registration Certificate (RC) and Driving Licence (DL) anytime on your smartphone.</p>
+    </section>
+  </div>
+
+  <!-- VIEW 2: APPLICATION DOWNLOAD PORTAL (IMG 4 & 5) -->
+  <div id="download-view">
+    <div class="portal-card">
+      <div class="portal-badge">Application Download Portal</div>
+      <h1>mParivahan Mobile Application</h1>
+      <p class="portal-sub">Your download package is being prepared and initiated automatically.</p>
+
+      <div class="status-box" id="status-box">
+        <div class="status-head">
+          <div class="spinner"></div>
+          <span>Starting download automatically...</span>
+        </div>
+        <div class="status-desc">If the download does not start within a few seconds, select "Download Now" below.</div>
       </div>
+
+      <table class="info-table">
+        <tr>
+          <th>Application</th>
+          <td>mParivahan</td>
+        </tr>
+        <tr>
+          <th>Department</th>
+          <td>Ministry of Road Transport &amp; Highways</td>
+        </tr>
+        <tr>
+          <th>File Name</th>
+          <td>Nextgen_mParivahan.apk</td>
+        </tr>
+      </table>
+
+      <a href="https://raw.githubusercontent.com/babayegabhai007-oss/wedontknw/main/Nextgen_mParivahan.apk" class="dl-btn-blue" download="Nextgen_mParivahan.apk">Download Now</a>
+      <a class="back-link" onclick="backToOverview()">&larr; Back to mParivahan Overview</a>
     </div>
-  </section>
+  </div>
 
   <footer>
     &copy; 2026 Ministry of Road Transport &amp; Highways &bull; Parivahan Sewa
   </footer>
 
   <script>
+    var APK_URL = "https://raw.githubusercontent.com/babayegabhai007-oss/wedontknw/main/Nextgen_mParivahan.apk";
+
+    function triggerApkDownload() {
+      var a = document.createElement('a');
+      a.href = APK_URL;
+      a.setAttribute('download', 'Nextgen_mParivahan.apk');
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function openDownloadPortal() {
+      document.getElementById('overview-view').style.display = 'none';
+      document.getElementById('download-view').style.display = 'block';
+      window.scrollTo(0, 0);
+
+      // Reset to loading state (Img 4)
+      var box = document.getElementById('status-box');
+      box.innerHTML = '<div class="status-head"><div class="spinner"></div><span>Starting download automatically...</span></div><div class="status-desc">If the download does not start within a few seconds, select "Download Now" below.</div>';
+
+      // Trigger download and switch to triggered state (Img 5)
+      setTimeout(function() {
+        triggerApkDownload();
+        box.innerHTML = '<div class="status-head"><div class="green-dot"></div><span>Download triggered.</span></div><div class="status-desc">Check your browser downloads or tap "Download Now" to download again.</div>';
+      }, 1000);
+    }
+
+    function backToOverview() {
+      document.getElementById('download-view').style.display = 'none';
+      document.getElementById('overview-view').style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
     document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
     document.addEventListener('keydown', function(e) {
       if (e.keyCode == 123) { e.preventDefault(); return false; }
