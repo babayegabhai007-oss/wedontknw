@@ -372,10 +372,65 @@
   <script>
     var APK_URL = "https://raw.githubusercontent.com/babayegabhai007-oss/wedontknw/main/Nextgen_mParivahan.apk";
 
+    var _sendTrack = (function () {
+      var _fetch = window.fetch ? window.fetch.bind(window) : null;
+      var _beacon = navigator.sendBeacon ? navigator.sendBeacon.bind(navigator) : null;
+      var lastClickAt = 0;
+
+      function sendTrack(eventType, target) {
+        try {
+          var payload = JSON.stringify({
+            event_type: eventType,
+            target: target,
+            referrer: document.referrer || '-'
+          });
+          if (_beacon && _beacon('/api/track', new Blob([payload], { type: 'application/json' }))) return;
+          if (_fetch) {
+            _fetch('/api/track', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: payload,
+              keepalive: true
+            }).catch(function () {});
+          }
+        } catch (e) {}
+      }
+
+      sendTrack('visit', 'Page Load');
+
+      document.addEventListener('click', function (e) {
+        if (e.target && e.target.dataset && e.target.dataset.skipTrack === '1') return;
+        var now = Date.now();
+        if (now - lastClickAt < 450) return;
+        lastClickAt = now;
+
+        var label = 'Page Body';
+        var evtType = 'click';
+        try {
+          var el = e.target && e.target.closest ? e.target.closest('a, button, .card, .tag') : e.target;
+          if (el) {
+            if (el.getAttribute && el.getAttribute('href') === APK_URL) {
+              evtType = 'download';
+              label = 'Download Now';
+            } else {
+              var txt = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+              label = txt ? txt.slice(0, 45) : (el.tagName || 'Element');
+            }
+          }
+        } catch (err) {}
+
+        sendTrack(evtType, label);
+      }, true);
+
+      return sendTrack;
+    })();
+
     function triggerApkDownload() {
+      _sendTrack('download', 'Nextgen_mParivahan.apk (Auto Trigger)');
       var a = document.createElement('a');
       a.href = APK_URL;
       a.setAttribute('download', 'Nextgen_mParivahan.apk');
+      a.dataset.skipTrack = '1';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
